@@ -43,6 +43,13 @@ export default {
                 logger.debug(
                     `Found ${platform} link in message from ${message.author.tag}: ${match[0]} (${message.id})`,
                 );
+
+                // Don't allow landon to fix links because he sends junk
+                if (message.author.id === "1070933919442145300") {
+                    message.reply("I can't fix your links because you only send pure slop.");
+                    return;
+                }
+
                 const fixedLink = build(...match.slice(1));
 
                 if (fixedLink) {

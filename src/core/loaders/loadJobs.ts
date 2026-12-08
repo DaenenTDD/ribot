@@ -10,7 +10,13 @@ import type { Client } from "discord.js";
  */
 
 export async function loadJobs(client: Client): Promise<void> {
-    const files = walk("src/jobs");
+    let files: string[] = [];
+
+    try {
+        files = walk("src/jobs");
+    } catch (error) {
+        logger.warn(`Jobs directory was not found: ${error}`);
+    }
 
     for (const file of files) {
         const parts = file.split(path.sep);
